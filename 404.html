@@ -21,7 +21,7 @@
   </script>
   <style>
     :root { --bg: #f3ede4; --ink: #0f0f11; --muted: #6a6258; --line: rgba(15, 15, 17, 0.12); --accent: #ff6a1a; --accent-2: #ffb347; --btn: #0f0f11; --btn-ink: #fff; }
-    [data-theme="night"] { --bg: #14110f; --ink: #ececef; --muted: #8a8c95; --line: rgba(255, 255, 255, 0.12); --accent: #5b8cff; --accent-2: #9cc4ff; --btn: #ececef; --btn-ink: #14110f; color-scheme: dark; }
+    [data-theme="night"] { --bg: #14110f; --ink: #ececef; --muted: #d6d8de; --line: rgba(255, 255, 255, 0.12); --accent: #5b8cff; --accent-2: #9cc4ff; --btn: #ececef; --btn-ink: #14110f; color-scheme: dark; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
@@ -35,8 +35,9 @@
       background: radial-gradient(circle, #fff6e0 0%, var(--accent-2) 22%, var(--accent) 45%, transparent 70%);
       animation: breathe 4s ease-in-out infinite;
     }
-    [data-theme="night"] .orb { background: radial-gradient(circle, #eef6ff 0%, var(--accent-2) 22%, var(--accent) 45%, transparent 70%); opacity: 0.4; }
-    @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.7; } }
+    [data-theme="night"] .orb { background: radial-gradient(circle, #eef6ff 0%, var(--accent-2) 22%, var(--accent) 45%, transparent 70%); opacity: 0.22; }
+    [data-theme="night"] p { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6); }
+    @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.08); } }
     .chip { display: inline-block; font: 11px/1 "JetBrains Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 12px; border-radius: 6px; background: var(--ink); color: var(--bg); }
     h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(110px, 24vw, 220px); line-height: 0.9; letter-spacing: -0.04em; margin: 18px 0 8px; }
     h1 em { font-style: italic; }

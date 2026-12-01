@@ -281,7 +281,7 @@
   window.addEventListener("scroll", function () {
     var dy = window.scrollY - lastScroll;
     lastScroll = window.scrollY;
-    if (visible) { target += dy * 0.0011; lastInput = performance.now(); }
+    if (visible && !reduceMotion) { target += dy * 0.0011; lastInput = performance.now(); }
   }, { passive: true });
 
   var raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2(), hovered = null;

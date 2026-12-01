@@ -19,7 +19,7 @@
   $("#year").textContent = new Date().getFullYear();
   var clock = $("#clock");
   function updateClock() {
-    clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " Local time";
+    clock.textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " in Arakkonam";
   }
   updateClock();
   setInterval(updateClock, 30000);
@@ -140,7 +140,7 @@
         var out = "";
         for (var i = 0; i < final.length; i++) {
           var ch = final[i];
-          if (i < reveal || ch === " ") out += ch;
+          if (i < reveal || ch === " " || ch.charCodeAt(0) > 127) out += ch;
           else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
         }
         el.textContent = out;
@@ -284,7 +284,7 @@
     tl.to(".hero-word", { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.2)
       .to(".hero-in", { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.6)
       .add(function () { scramble($(".hero [data-scramble]"), 1.2); }, 0.6)
-      .to(".nav", { autoAlpha: 1, y: 0, duration: 1.2 }, 0.5)
+      .to(".nav", { autoAlpha: 1, y: 0, duration: 1.2, clearProps: "transform" }, 0.5)
       .to(".hud__line", { scaleX: 1, duration: 1.2, stagger: 0.15 }, 1.2)
       .to(".hud__text", { autoAlpha: 1, x: 0, duration: 1, stagger: 0.15 }, 1.4)
       .add(function () { window.dispatchEvent(new Event("intro:done")); }, 2.2);
@@ -401,13 +401,14 @@
       }
     });
     if (withFace) { P2.face = 1; jt.to(P2, { face: 0, duration: 6 }, 0); }
-    jt
+    if (!reduceMotion) jt
       // close-up on the strand tips, then back out to the sphere
       .fromTo(P2, { scale: function () { return hero0().scale; }, x: function () { return hero0().x; }, y: function () { return hero0().y; }, glow: 0 },
         { scale: function () { return desk() ? 2.1 : 1.8; }, x: function () { return desk() ? 0.5 : 0.0; }, y: function () { return desk() ? 0.55 : 0.3; }, glow: 1,
           duration: 1.6, ease: "power2.inOut", immediateRender: false }, z0)
       .to(P2, { scale: function () { return hero0().scale; }, x: function () { return hero0().x; }, y: function () { return hero0().y; }, glow: 0,
-          duration: 2.0, ease: "power2.inOut" }, z0 + 1.8)
+          duration: 2.0, ease: "power2.inOut" }, z0 + 1.8);
+    jt
       // text slides
       .to(".hero__slide--1", { autoAlpha: 0, y: -40, duration: 1 }, withFace ? 1.4 : 0.3)
       .fromTo(".hero__slide--2", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1 }, withFace ? 2.6 : 0.9)
@@ -434,6 +435,30 @@
     trigger: "#home", start: "bottom 35%",
     onEnter: function () { heroWeather(false); },
     onLeaveBack: function () { heroWeather(true); }
+  });
+
+  /* ---------- Music card: the song list scrolls by wheel and finger ---------- */
+  $$(".mlist__songs").forEach(function (list) {
+    function scrollBy(dy) {
+      var max = list.scrollHeight - list.clientHeight;
+      var next = Math.max(0, Math.min(max, list.scrollTop + dy));
+      if (next === list.scrollTop) return false;
+      list.scrollTop = next;
+      return true;
+    }
+    list.addEventListener("wheel", function (e) {
+      var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      if (scrollBy(dy)) { e.preventDefault(); e.stopPropagation(); }
+    }, { passive: false });
+    var lastY = null;
+    list.addEventListener("touchstart", function (e) { lastY = e.touches[0].clientY; }, { passive: true });
+    list.addEventListener("touchmove", function (e) {
+      if (lastY === null) return;
+      var y = e.touches[0].clientY;
+      if (scrollBy(lastY - y)) e.preventDefault();
+      lastY = y;
+    }, { passive: false });
+    list.addEventListener("touchend", function () { lastY = null; });
   });
 
   /* ---------- Hero greeting: Tamil, Telugu, English ---------- */
@@ -517,7 +542,7 @@
 
   gsap.to("#storyProgress", {
     scaleX: 1, ease: "none",
-    scrollTrigger: { trigger: ".milestones", start: "top 60%", end: "bottom 60%", scrub: true }
+    scrollTrigger: { trigger: ".milestones", start: "top 60%", endTrigger: ".milestone:last-child", end: "top 60%", scrub: true }
   });
 
   if (animate) milestones.forEach(function (m) {
@@ -529,14 +554,14 @@
 
   /* ---------- Interest cards ---------- */
   if (animate) gsap.from(".card", {
-    y: 90, rotateX: -35, autoAlpha: 0, transformOrigin: "50% 0%",
+    y: 90, rotateX: -35, opacity: 0, transformOrigin: "50% 0%",
     duration: 1.3, ease: "expo.out", stagger: { each: 0.08, from: "start" },
     scrollTrigger: { trigger: ".cards", start: "top 80%", once: true }
   });
 
   $$(".card").forEach(function (card) {
     card.addEventListener("click", function (e) {
-      if (e.target.closest("a")) return; // a song / playlist link on the Music card's back
+      if (e.target.closest("a, .mlist__songs")) return; // a song link, or scrolling the list
       if (!finePointer) card.classList.toggle("is-flipped");
     });
     card.addEventListener("keydown", function (e) {
