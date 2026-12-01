@@ -24,6 +24,7 @@ Portfolio/
 ├── js/theme.js     ← day / night mode with circular reveal
 ├── js/main.js      ← loader, cursor, text effects, scroll choreography
 ├── tools/update_playlist.py ← refreshes the playlist on the Music card
+├── 404.html        ← page shown for broken links
 └── assets/         ← put your photos here (me.jpg, photo-1.jpg …)
 ```
 
@@ -68,7 +69,7 @@ Portfolio/
    - `data-year`, `data-note`: shown on the info card
    - `data-home`: marks your home town. Arcs fly from there to every other place.
    - Update the Places / Countries counts (`data-count`) to match.
-8. **Share preview:** the canonical and `og:` tags in the `<head>` point to https://praveentn-06.github.io/Praveen-Portfolio/. A preview image (`og:image`) can be added once there is a photo.
+8. **Share preview:** the `og:` tags in the `<head>` point to https://praveentn-06.github.io/Praveen-Portfolio/ and use `assets/og-image.jpg` (1200 × 630) as the preview picture. Replace that image to change the card.
 9. **Colours:** edit the variables at the top of `css/style.css`. `--accent` is the glowing orange.
 
 ## Run locally

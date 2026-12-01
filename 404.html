@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost? — Praveen</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f3ede4" />
+  <!-- GitHub Pages serves this for any missing page, from any folder, so links are absolute -->
+  <link rel="icon" href="/Praveen-Portfolio/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "day" && t !== "night") { var h = new Date().getHours(); t = h >= 19 || h < 6 ? "night" : "day"; }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <style>
+    :root { --bg: #f3ede4; --ink: #0f0f11; --muted: #6a6258; --line: rgba(15, 15, 17, 0.12); --accent: #ff6a1a; --accent-2: #ffb347; --btn: #0f0f11; --btn-ink: #fff; }
+    [data-theme="night"] { --bg: #14110f; --ink: #ececef; --muted: #8a8c95; --line: rgba(255, 255, 255, 0.12); --accent: #5b8cff; --accent-2: #9cc4ff; --btn: #ececef; --btn-ink: #14110f; color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif;
+      display: grid; place-items: center; padding: 24px; text-align: center; overflow: hidden;
+    }
+    main { position: relative; z-index: 1; max-width: 560px; }
+    .orb {
+      position: fixed; left: 50%; top: 50%; width: min(70vw, 520px); aspect-ratio: 1; border-radius: 50%; z-index: 0;
+      transform: translate(-50%, -50%); filter: blur(10px); opacity: 0.55;
+      background: radial-gradient(circle, #fff6e0 0%, var(--accent-2) 22%, var(--accent) 45%, transparent 70%);
+      animation: breathe 4s ease-in-out infinite;
+    }
+    [data-theme="night"] .orb { background: radial-gradient(circle, #eef6ff 0%, var(--accent-2) 22%, var(--accent) 45%, transparent 70%); opacity: 0.4; }
+    @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.7; } }
+    .chip { display: inline-block; font: 11px/1 "JetBrains Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 12px; border-radius: 6px; background: var(--ink); color: var(--bg); }
+    h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(110px, 24vw, 220px); line-height: 0.9; letter-spacing: -0.04em; margin: 18px 0 8px; }
+    h1 em { font-style: italic; }
+    p { color: var(--muted); font-size: 18px; margin: 0 auto 30px; max-width: 420px; }
+    a.home {
+      display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 22px; border-radius: 999px;
+      background: var(--btn); color: var(--btn-ink); text-decoration: none; font-weight: 500; transition: transform 0.3s;
+    }
+    a.home:hover { transform: translateY(-2px); }
+    a.home i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-ink); color: var(--btn); font-style: normal; }
+    a.home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+  <main>
+    <span class="chip">Vanakkam · lost?</span>
+    <h1>4<em>0</em>4</h1>
+    <p>This page wandered off, probably to get some tea. Let's take you back home.</p>
+    <a class="home" href="/Praveen-Portfolio/">Back to Praveen's page <i>↗</i></a>
+  </main>
+</body>
+</html>
