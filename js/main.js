@@ -103,11 +103,8 @@
   /* ---------- Smooth scrolling (Lenis) ---------- */
   var lenis = null;
   if (window.Lenis && !reduceMotion) {
-    lenis = new window.Lenis({
-      duration: 1.15,
-      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-      smoothWheel: true
-    });
+    // lerp: how quickly the page catches up with the wheel (higher = snappier; 1.15s duration felt laggy)
+    lenis = new window.Lenis({ lerp: 0.16, wheelMultiplier: 1, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
@@ -348,7 +345,7 @@
             trigger: states[i].trigger,
             start: states[i].start || "top bottom",
             end: states[i].end || "top 30%",
-            scrub: 1.2
+            scrub: 0.5
           }
         }));
       }
@@ -395,7 +392,7 @@
     var jt = gsap.timeline({
       defaults: { ease: "none" },
       scrollTrigger: {
-        trigger: "#home", start: "top top", pin: true, scrub: 1, invalidateOnRefresh: true, refreshPriority: 2,
+        trigger: "#home", start: "top top", pin: true, scrub: 0.6, invalidateOnRefresh: true, refreshPriority: 2,
         end: function () { return "+=" + Math.round(window.innerHeight * (reduceMotion ? 1.2 : (withFace ? 3.2 : 2.2))); }
       }
     });

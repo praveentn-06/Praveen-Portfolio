@@ -20,7 +20,8 @@
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
   } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if (renderer.debug) renderer.debug.checkShaderErrors = false; // don't freeze the page waiting for shader compiles
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
 
   var scene = new THREE.Scene();

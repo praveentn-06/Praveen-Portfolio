@@ -35,7 +35,8 @@
     // MSAA is wasted on high-DPI screens (the extra pixels already smooth edges)
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: (window.devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: "high-performance" });
   } catch (e) { fail(); return; }
-  var maxPR = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+  if (renderer.debug) renderer.debug.checkShaderErrors = false; // don't freeze the page waiting for shader compiles
+  var maxPR = Math.min(window.devicePixelRatio || 1, 1.25); // thin strands look the same; ~30% fewer pixels than 1.5 on scaled laptop screens
   var pixelRatio = maxPR;
   renderer.setPixelRatio(pixelRatio);
   renderer.setClearColor(0x000000, 0);

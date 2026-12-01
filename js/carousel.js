@@ -21,7 +21,8 @@
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); }
   catch (e) { return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  if (renderer.debug) renderer.debug.checkShaderErrors = false; // don't freeze the page waiting for shader compiles
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputEncoding = THREE.sRGBEncoding;
   section.classList.add("has-carousel");
 
@@ -93,6 +94,20 @@
     g12: ["linear", ["#f8c8d4", 0], ["#d16b86", 0.6], ["#4b1c2b", 1]]
   };
 
+  var grain = null;
+  function grainTile() {
+    if (grain) return grain;
+    grain = document.createElement("canvas");
+    grain.width = grain.height = 96;
+    var g = grain.getContext("2d"), d = g.createImageData(96, 96);
+    for (var i = 0; i < d.data.length; i += 4) {
+      var v = Math.random() < 0.5 ? 0 : 255;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 10;
+    }
+    g.putImageData(d, 0, 0);
+    return grain;
+  }
+
   function placeholder(shot) {
     var w = 600, h = 790;
     var c = document.createElement("canvas");
@@ -112,12 +127,9 @@
     leak.addColorStop(0, "rgba(255,255,255,0.35)");
     leak.addColorStop(1, "rgba(255,255,255,0)");
     x.fillStyle = leak; x.fillRect(0, 0, w, h);
-    var img = x.getImageData(0, 0, w, h);
-    for (var i = 0; i < img.data.length; i += 4) {
-      var n = (Math.random() - 0.5) * 18;
-      img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n;
-    }
-    x.putImageData(img, 0, 0);
+    // film grain from one small tile (per-pixel noise over the whole card froze the page)
+    x.fillStyle = x.createPattern(grainTile(), "repeat");
+    x.fillRect(0, 0, w, h);
     x.fillStyle = "rgba(255,255,255,0.85)";
     var cap = (shot.querySelector("figcaption") || {}).textContent || "";
     x.font = "italic 64px 'Instrument Serif', Georgia, serif";
@@ -136,16 +148,28 @@
     return t;
   }
 
-  var shotTex = shots.map(function (shot) {
-    var entry = { tex: texture(placeholder(shot)), aspect: 600 / 790, photo: false };
-    // redraw the placeholder once the web fonts are ready (otherwise fallback fonts get baked in)
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () {
-        if (entry.photo) return;
-        entry.tex.image = placeholder(shot);
-        entry.tex.needsUpdate = true;
-      });
+  // placeholders are painted once the web fonts are ready, one per idle moment,
+  // so building them never freezes the page
+  var blank = document.createElement("canvas");
+  blank.width = blank.height = 2;
+  var paintQueue = [];
+  function paintNext(deadline) {
+    while (paintQueue.length && (!deadline || deadline.timeRemaining() > 8)) {
+      var job = paintQueue.shift();
+      if (job.entry.photo) continue;
+      job.entry.tex.image = placeholder(job.shot);
+      job.entry.tex.needsUpdate = true;
+      if (!deadline) break;
     }
+    if (paintQueue.length) idle(paintNext);
+  }
+  function idle(fn) { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 600 }); else setTimeout(fn, 40); }
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  fontsReady.then(function () { idle(paintNext); });
+
+  var shotTex = shots.map(function (shot) {
+    var entry = { tex: texture(blank), aspect: 600 / 790, photo: false };
+    paintQueue.push({ entry: entry, shot: shot });
     var im = shot.querySelector("img");
     if (im) {
       var load = new Image();
