@@ -20,7 +20,7 @@ Portfolio/
 ├── js/world.js     ← live weather + real sky colours of your home town
 ├── js/fluid.js     ← ink / smoke cursor (GPU fluid simulation)
 ├── js/depthphoto.js← 3D depth effect on your About photo
-├── js/carousel.js  ← 3D curved photo carousel (Moments)
+├── js/moments.js   ← Moments: polaroids you can drag, shuffle and open
 ├── js/theme.js     ← day / night mode with circular reveal
 ├── js/main.js      ← loader, cursor, text effects, scroll choreography
 ├── tools/update_playlist.py ← refreshes the playlist on the Music card
@@ -42,7 +42,7 @@ Portfolio/
 - **3D photo:** your About photo moves in depth with the mouse.
 - **Torch:** in night mode, the torch button turns the page dark and the cursor becomes a light.
 - **Signature:** your name is drawn by hand in About and Contact.
-- **Moments:** a 3D curved photo carousel with two rows that turn in opposite directions (12 photo slots). Drag or scroll to spin it, tap a photo to open it.
+- **Moments:** photos as polaroids scattered on a table, with handwritten captions. Drag them around, Shuffle to scatter again, click one to open it (← / → to browse).
 
 ## Personalise
 
@@ -62,7 +62,7 @@ Portfolio/
    A real 3D model of your head (.glb) can replace the cartoon later.
 4. **Weather town name:** set `data-city="Your City"` on the weather pill (`#weather`) in the hero.
 5. **Signature:** change the text inside the two `<svg><text>` elements with class `signature`.
-6. **Moments gallery:** there are 12 slots; add or remove `<figure class="shot">` blocks as you like. Put an image inside each `.shot__img` div, for example
+6. **Moments:** add or remove `<figure class="shot">` blocks as you like. Put an image inside each `.shot__img` div, for example
    `<div class="shot__img g1"><img src="assets/photo-1.jpg" alt="Goa trip" /></div>`.
 7. **Travel globe:** the Travel section (and its nav link) stays hidden until there are at least two places.
    edit the `<button class="place">` list in the Travel section.

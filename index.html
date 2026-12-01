@@ -39,9 +39,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=0a583806" />
-  <link rel="stylesheet" href="css/features.css?v=63a6f468" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=64e75dd2" />
+  <link rel="stylesheet" href="css/features.css?v=8d1e470e" />
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -468,26 +468,28 @@
       <div class="container">
         <div class="section__label"><span class="chip" data-scramble>07 — Moments</span></div>
         <h2 class="title split-chars">Snapshots of <em>my life</em></h2>
+        <div class="board__bar">
+          <p class="mono board__hint">Drag the prints around · click one to open it</p>
+          <button class="btn btn--light btn--sm board__shuffle" type="button"><span>Shuffle ↻</span></button>
+        </div>
       </div>
-      <div class="carousel" id="carousel" data-cursor="Drag">
-        <canvas id="carouselCanvas" aria-label="Photo carousel — drag to spin, tap a photo to open it"></canvas>
-        <span class="carousel__hint mono">Drag · scroll · tap a photo</span>
+      <!-- Polaroids. Put a photo inside each .shot__img: <img src="assets/photo-1.jpg" alt="..." />
+           The figcaption is the handwritten caption. Add or remove <figure class="shot"> blocks freely. -->
+      <div class="container">
+      <div class="board">
+        <figure class="shot"><div class="shot__img g1"></div><figcaption>Travel</figcaption></figure>
+        <figure class="shot"><div class="shot__img g2"></div><figcaption>Family</figcaption></figure>
+        <figure class="shot"><div class="shot__img g3"></div><figcaption>Friends</figcaption></figure>
+        <figure class="shot"><div class="shot__img g4"></div><figcaption>Festivals</figcaption></figure>
+        <figure class="shot"><div class="shot__img g5"></div><figcaption>College</figcaption></figure>
+        <figure class="shot"><div class="shot__img g6"></div><figcaption>Arakkonam</figcaption></figure>
+        <figure class="shot"><div class="shot__img g7"></div><figcaption>Food</figcaption></figure>
+        <figure class="shot"><div class="shot__img g8"></div><figcaption>Movie nights</figcaption></figure>
+        <figure class="shot"><div class="shot__img g9"></div><figcaption>Sunsets</figcaption></figure>
+        <figure class="shot"><div class="shot__img g10"></div><figcaption>Work</figcaption></figure>
+        <figure class="shot"><div class="shot__img g11"></div><figcaption>My business</figcaption></figure>
+        <figure class="shot"><div class="shot__img g12"></div><figcaption>Celebrations</figcaption></figure>
       </div>
-      <!-- 12 photo slots. Put a photo inside each .shot__img: <img src="assets/photo-1.jpg" alt="..." />
-           Add or remove <figure class="shot"> blocks freely; the 3D carousel uses whatever is here. -->
-      <div class="gallery">
-        <figure class="shot" data-speed="0.6"><div class="shot__img g1"></div><figcaption class="mono">Travel</figcaption></figure>
-        <figure class="shot" data-speed="-0.4"><div class="shot__img g2"></div><figcaption class="mono">Family</figcaption></figure>
-        <figure class="shot" data-speed="0.9"><div class="shot__img g3"></div><figcaption class="mono">Friends</figcaption></figure>
-        <figure class="shot" data-speed="-0.2"><div class="shot__img g4"></div><figcaption class="mono">Festivals</figcaption></figure>
-        <figure class="shot" data-speed="0.5"><div class="shot__img g5"></div><figcaption class="mono">College</figcaption></figure>
-        <figure class="shot" data-speed="-0.6"><div class="shot__img g6"></div><figcaption class="mono">Arakkonam</figcaption></figure>
-        <figure class="shot" data-speed="0.3"><div class="shot__img g7"></div><figcaption class="mono">Food</figcaption></figure>
-        <figure class="shot" data-speed="-0.3"><div class="shot__img g8"></div><figcaption class="mono">Movie nights</figcaption></figure>
-        <figure class="shot" data-speed="0.7"><div class="shot__img g9"></div><figcaption class="mono">Sunsets</figcaption></figure>
-        <figure class="shot" data-speed="-0.5"><div class="shot__img g10"></div><figcaption class="mono">Work</figcaption></figure>
-        <figure class="shot" data-speed="0.4"><div class="shot__img g11"></div><figcaption class="mono">My business</figcaption></figure>
-        <figure class="shot" data-speed="-0.1"><div class="shot__img g12"></div><figcaption class="mono">Celebrations</figcaption></figure>
       </div>
     </section>
 
@@ -530,7 +532,7 @@
   <script src="js/world.js?v=3205a4d2"></script>
   <script src="js/fluid.js?v=08fa2611"></script>
   <script src="js/depthphoto.js?v=f22fc3d0"></script>
-  <script src="js/carousel.js?v=4242f040"></script>
-  <script src="js/main.js?v=65018754"></script>
+  <script src="js/moments.js?v=7b39c4df"></script>
+  <script src="js/main.js?v=d0575ca4"></script>
 </body>
 </html>

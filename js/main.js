@@ -158,7 +158,7 @@
   var label = $("#cursorLabel");
   var sphereHover = false;
 
-  function interactive(target) { return target && target.closest && target.closest("a, button, .card, .globe, .carousel, .materials, input, textarea"); }
+  function interactive(target) { return target && target.closest && target.closest("a, button, .card, .globe, .board, .materials, input, textarea"); }
 
   if (finePointer) {
     var cx = gsap.quickTo(cursor, "x", { duration: 0.35, ease: "power3" });
@@ -194,11 +194,12 @@
       });
     }, { passive: true });
 
-    $$("a, button, .card, #globeCanvas, #carouselCanvas").forEach(function (el) {
+    $$("a, button, .card, #globeCanvas, .shot").forEach(function (el) {
       el.addEventListener("mouseenter", function () {
         var host = el.closest("[data-cursor]");
         cursor.dataset.locked = "1";
         if (host) { label.textContent = host.dataset.cursor; cursor.classList.add("is-label"); }
+        else if (el.classList.contains("shot")) { label.textContent = "Open"; cursor.classList.add("is-label"); }
         else if (el.classList.contains("card--music")) cursor.classList.add("is-hover"); // a big label would cover the songs
         else if (el.classList.contains("card")) { label.textContent = "Flip"; cursor.classList.add("is-label"); }
         else cursor.classList.add("is-hover");
@@ -364,7 +365,7 @@
         { trigger: "#interests", state: { x: 0.6, y: -0.12, scale: 0.55, heat: 1.2, opacity: 1, morph: 1, reflect: 0 } },
         { trigger: ".facts-big", end: "top 60%", state: { x: 0.72, y: 0.0, scale: 0.45, heat: 1.0, opacity: 1, morph: 0, reflect: 0 } },
         { trigger: "#travel", state: { x: 0.95, y: 0.0, scale: 0.3, heat: 0.8, opacity: 0, morph: 0, reflect: 0 } },
-        // hidden behind the photo carousel
+        // out of the way of the polaroids
         { trigger: "#moments", state: { x: 0.0, y: 0.0, scale: 0.4, heat: 1.0, opacity: 0, morph: 0, reflect: 0 } },
         { trigger: "#contact", end: "top top", state: { x: 0.0, y: 1.0, scale: 1.2, heat: 1.3, opacity: 1, morph: 0, reflect: 0 } }
       ]);
@@ -634,20 +635,6 @@
           onUpdate: function () { el.textContent = Math.round(obj.v); }
         });
       }
-    });
-  });
-
-  /* ---------- Gallery: clip reveal + parallax ---------- */
-  $$(".shot").forEach(function (shot, i) {
-    var img = $(".shot__img", shot);
-    gsap.fromTo(img, { clipPath: "inset(100% 0% 0% 0% round 20px)" }, {
-      clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 1.5, ease: "expo.inOut", delay: i * 0.08,
-      scrollTrigger: { trigger: ".gallery", start: "top 85%", once: true }
-    });
-    var speed = parseFloat(shot.dataset.speed) || 0;
-    gsap.to(shot, {
-      y: function () { return -speed * 160; }, ease: "none",
-      scrollTrigger: { trigger: ".gallery", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true }
     });
   });
 
