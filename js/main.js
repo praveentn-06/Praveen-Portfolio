@@ -199,13 +199,20 @@
         var host = el.closest("[data-cursor]");
         cursor.dataset.locked = "1";
         if (host) { label.textContent = host.dataset.cursor; cursor.classList.add("is-label"); }
-        else if (el.classList.contains("card") && !el.classList.contains("card--music")) { label.textContent = "Flip"; cursor.classList.add("is-label"); }
+        else if (el.classList.contains("card")) { label.textContent = "Flip"; cursor.classList.add("is-label"); }
         else cursor.classList.add("is-hover");
       });
       el.addEventListener("mouseleave", function () {
+        // leaving a song link but still inside a card: go back to the card's label
+        var card = el.closest && el.closest(".card");
+        if (card && card !== el) { label.textContent = "Flip"; cursor.classList.remove("is-hover"); cursor.classList.add("is-label"); return; }
         delete cursor.dataset.locked;
         cursor.classList.remove("is-hover", "is-label");
       });
+    });
+    // song links on the Music card's back: a "Play" label instead of "Flip"
+    $$(".card--music a").forEach(function (a) {
+      a.addEventListener("mouseenter", function () { label.textContent = "Play"; cursor.classList.add("is-label"); });
     });
 
     var dark = $("#valuesFrame");
@@ -530,12 +537,13 @@
     scrollTrigger: { trigger: ".cards", start: "top 80%", once: true }
   });
 
-  // the Music card holds the playlist on its face, so it neither flips nor tilts
-  $$(".card:not(.card--music)").forEach(function (card) {
-    card.addEventListener("click", function () {
+  $$(".card").forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return; // a song / playlist link on the Music card's back
       if (!finePointer) card.classList.toggle("is-flipped");
     });
     card.addEventListener("keydown", function (e) {
+      if (e.target !== card) return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("is-flipped"); }
     });
     if (!finePointer) return;
