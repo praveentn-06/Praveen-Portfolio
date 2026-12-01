@@ -1,0 +1,106 @@
+/* =========================================================
+   Styles for js/animations.js and the drawn loader
+   ========================================================= */
+
+/* 14. Loader: "வணக்கம்" is drawn in ink as soon as the page paints; when the scripts are
+   ready (main.js adds .is-run) it shrinks into the glowing core. Returning visitors just see the core. */
+.loader__word { width: min(80vw, 520px); height: auto; overflow: visible; transform-origin: 50% 100%; }
+.loader__word text {
+  font-family: "Nirmala UI", "Noto Serif Tamil", "Noto Sans Tamil", "Tamil Sangam MN", "Latha", serif; /* system Tamil fonts: no download */
+  font-size: 112px; font-weight: 500;
+  fill: var(--ink); fill-opacity: 0; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 1200; stroke-dashoffset: 1200;
+  animation: drawWord 1.5s cubic-bezier(0.6, 0, 0.3, 1) 0.1s forwards, fillWord 0.5s ease 1.3s forwards;
+}
+.loader .loader__core { transform: scale(0); animation: none; }
+.loader.is-run .loader__word { animation: wordToCore 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.7s forwards; }
+.loader.is-run .loader__core { animation: coreIn 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.8s forwards, corePulse 1.4s ease-in-out 2.4s infinite; }
+.returning .loader__word { display: none; }
+.returning .loader .loader__core { transform: none; animation: corePulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .loader__word { display: none; } .loader .loader__core { transform: none; } }
+@keyframes drawWord { to { stroke-dashoffset: 0; } }
+@keyframes fillWord { to { fill-opacity: 1; stroke-width: 0; } }
+@keyframes wordToCore { to { transform: translateY(40%) scale(0.12); opacity: 0; } }
+@keyframes coreIn { to { transform: scale(1); } }
+@keyframes corePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); opacity: 0.8; } }
+
+/* 1. Curtain */
+.curtain {
+  position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; pointer-events: none;
+  background: radial-gradient(circle at 50% 120%, var(--accent) 0%, #c2410c 35%, var(--dark) 75%);
+}
+.curtain__label { font-family: var(--serif); font-style: italic; font-size: clamp(56px, 10vw, 150px); color: #fff; letter-spacing: -0.03em; }
+[data-theme="night"] .curtain { background: radial-gradient(circle at 50% 120%, var(--accent) 0%, #1e3a8a 40%, #07080b 78%); }
+
+/* 2. Line reveal */
+.rl-line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.rl-inner { display: block; will-change: transform; }
+
+/* 3. Cursor trail */
+.trail { position: fixed; left: 0; top: 0; z-index: 88; border-radius: 50%; background: var(--accent); pointer-events: none; will-change: transform; }
+
+/* 4. Progress ring */
+.progress-ring {
+  position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 52px; height: 52px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: var(--ink); background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.35);
+  opacity: 0; transform: translateY(16px) scale(0.9); pointer-events: none; transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.progress-ring.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.progress-ring svg { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); }
+.progress-ring circle { fill: none; stroke-width: 3; }
+.progress-ring__track { stroke: var(--line); }
+.progress-ring__bar { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.progress-ring span { font-size: 16px; transition: transform 0.3s var(--ease); }
+.progress-ring:hover span { transform: translateY(-3px); }
+.progress-ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 820px) { .progress-ring { right: 14px; bottom: 14px; width: 44px; height: 44px; } }
+
+/* 5. Typewriter facts */
+.fact dd { position: relative; }
+.tw-ghost { visibility: hidden; }
+.tw-live { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.tw-caret { display: inline-block; width: 2px; height: 0.95em; margin-left: 3px; vertical-align: -0.1em; background: var(--accent); animation: caretBlink 0.9s steps(1) infinite; }
+.tw-caret.is-done { animation: none; opacity: 0; transition: opacity 0.6s; }
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+/* 6. Story timeline */
+.milestones { position: relative; padding-left: 38px; }
+.timeline { position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--line); border-radius: 2px; }
+.timeline__fill { position: absolute; inset: 0; background: linear-gradient(var(--accent-2), var(--accent)); transform-origin: 50% 0; border-radius: 2px; }
+.milestone { position: relative; }
+.milestone::before {
+  content: ""; position: absolute; left: -38px; top: 22px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line); transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1), background 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+.milestone.is-active::before { transform: scale(1.35); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 24px var(--accent); }
+@media (max-width: 820px) { .milestones { padding-left: 30px; } .milestone::before { left: -30px; width: 14px; height: 14px; } .timeline { left: 6px; } }
+
+/* 7. Card glare */
+.card__face::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s;
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 42%),
+    linear-gradient(115deg, transparent 25%, rgba(255, 140, 60, 0.14) 42%, rgba(91, 140, 255, 0.14) 58%, transparent 75%);
+  background-size: 100% 100%, 200% 200%; background-position: 0 0, var(--gx, 50%) var(--gy, 50%);
+}
+.card:hover .card__face::after { opacity: 1; }
+.card__back::after { mix-blend-mode: screen; }
+
+/* 8. Slot-machine numbers */
+.slot { display: inline-flex; }
+.slot__reel { position: relative; display: inline-block; overflow: hidden; height: 1em; line-height: 1; vertical-align: top; }
+.slot__ghost { display: block; visibility: hidden; }
+.slot__strip { position: absolute; left: 0; top: 0; width: 100%; text-align: center; will-change: transform; }
+.slot__strip span { display: block; height: 1em; }
+
+/* 12. Contact letters + confetti */
+.dodge { display: inline-block; will-change: transform; }
+.contact__title.is-in .line { overflow: visible; }
+.confetti { position: fixed; z-index: 96; width: 8px; height: 12px; margin: -6px 0 0 -4px; border-radius: 2px; pointer-events: none; }
+
+/* 13. Sun sets, moon rises */
+.skyswap { position: fixed; inset: 0; z-index: 88; display: none; pointer-events: none; overflow: hidden; }
+.skyswap__sun, .skyswap__moon { position: absolute; left: 50%; top: 18%; border-radius: 50%; }
+.skyswap__sun { width: 110px; height: 110px; margin: -55px 0 0 -55px; background: radial-gradient(circle, #fff3c4 0%, #ffb347 45%, #ff6a1a 70%); box-shadow: 0 0 80px 30px rgba(255, 150, 60, 0.45); }
+.skyswap__moon { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: #e9eefc; box-shadow: inset -18px -10px 0 0 #b9c4e6, 0 0 60px 16px rgba(156, 196, 255, 0.35); }
+.skyswap__star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.7); opacity: 0; }

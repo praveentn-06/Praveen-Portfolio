@@ -43,11 +43,9 @@
       var r = btn.getBoundingClientRect();
       var x = r.left + r.width / 2, y = r.top + r.height / 2;
       var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      var vt = document.startViewTransition(function () {
-        apply(next, true);
-        // let the WebGL canvases paint the new colours before the snapshot
-        return new Promise(function (res) { requestAnimationFrame(function () { requestAnimationFrame(res); }); });
-      });
+      // don't wait for animation frames in here: the browser pauses them during the
+      // transition, so waiting froze the whole page for ~4 s until Chrome gave up
+      var vt = document.startViewTransition(function () { apply(next, true); });
       vt.ready.then(function () {
         root.animate(
           { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + radius + "px at " + x + "px " + y + "px)"] },

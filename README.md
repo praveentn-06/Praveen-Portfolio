@@ -23,6 +23,10 @@ Portfolio/
 ├── js/moments.js   ← Moments: polaroids you can drag, shuffle and open
 ├── js/theme.js     ← day / night mode with circular reveal
 ├── js/main.js      ← loader, cursor, text effects, scroll choreography
+├── js/animations.js ← extra motion: curtain, line reveals, cursor trail, progress ring,
+│                     typewriter facts, timeline, card glare, slot numbers, dealt values,
+│                     focusing quote, dodging contact letters, confetti, sun / moon swap
+├── css/animations.css ← styles for the above + the drawn வணக்கம் loader
 ├── tools/update_playlist.py ← refreshes the playlist on the Music card
 ├── tools/stamp_assets.py   ← version-stamps CSS/JS links (run before publishing)
 ├── 404.html        ← page shown for broken links
@@ -34,6 +38,7 @@ Portfolio/
 - **Day / night:** follows the visitor's local time (night is 7 pm to 6 am). The ☀/☾ button switches it by hand.
 - **Live weather:** uses the real weather of your home town, taken from the `data-home` place in the travel list. Rain, storm, snow, mist and sunbeams show in the hero and fade away once you scroll on, so the text stays easy to read. Click the weather pill to preview the other kinds of weather.
 - **Music card:** the Music card in "Things I love" shows your JioSaavn playlist (songs link to JioSaavn). JioSaavn can't be read from the browser, so the song list is saved into the page; refresh it with `python tools/update_playlist.py`.
+- **Motion details:** the loader draws வணக்கம் and shrinks it into the glowing core; nav links pass through a curtain; text lines rise into view; Story has a glowing timeline; numbers roll like a slot machine; the quote comes into focus; contact letters dodge the cursor; day/night switching sets the sun and raises the moon. All of it is skipped for visitors who prefer reduced motion.
 - **Greeting:** the hero chip cycles through Vanakkam (Tamil), Namaskaram (Telugu) and Hello.
 - **Real sky:** the top of the page is tinted by your town's actual sunrise and sunset (dawn, day, golden hour, dusk, night).
 - **Hero (pinned 3D journey):** while the hero stays pinned, the camera moves in close to the glowing strand tips and pulls back to the whole sphere, while three short text slides change on the left and the warm background fades to grey. An optional 3D head can play before it (see Personalise → 3D head); right now there is none.

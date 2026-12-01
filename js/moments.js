@@ -128,7 +128,8 @@
     '<button class="lightbox__nav lightbox__nav--prev icon-btn" aria-label="Previous photo">←</button>' +
     '<figure class="lightbox__figure"></figure>' +
     '<button class="lightbox__nav lightbox__nav--next icon-btn" aria-label="Next photo">→</button>' +
-    '<span class="lightbox__count mono" aria-live="polite"></span>';
+    '<span class="lightbox__count mono" aria-live="polite"></span>' +
+    '<span class="lightbox__flash" aria-hidden="true"></span>';
   document.body.appendChild(box);
   var fig = box.querySelector(".lightbox__figure");
   var closeBtn = box.querySelector(".lightbox__close");
@@ -143,6 +144,16 @@
     var cap = shot.querySelector("figcaption");
     if (cap) fig.appendChild(cap.cloneNode(true));
     count.textContent = (current + 1) + " / " + shots.length;
+    develop();
+  }
+  // camera flash, then the print develops from a pale blur into full colour
+  var flash = box.querySelector(".lightbox__flash");
+  function develop() {
+    if (!gsap || reduceMotion) return;
+    var img = fig.querySelector(".shot__img");
+    gsap.fromTo(flash, { opacity: 0.9 }, { opacity: 0, duration: 0.6, ease: "power2.out" });
+    if (img) gsap.fromTo(img, { filter: "brightness(2.4) saturate(0) blur(6px)" },
+      { filter: "brightness(1) saturate(1) blur(0px)", duration: 1.8, ease: "power2.out", clearProps: "filter" });
   }
   function openShot(i) {
     if (i < 0) return;

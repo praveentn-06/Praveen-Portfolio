@@ -17,9 +17,9 @@
   if (!gl || !gl.getExtension("EXT_color_buffer_float")) { canvas.remove(); return; }
 
   var CFG = {
-    SIM: 128, DYE: 640,
+    SIM: 96, DYE: 400,          // lighter than before: the ink is soft anyway, and it cost ~20 fps
     DENSITY_DISSIPATION: 2.4, VELOCITY_DISSIPATION: 0.6, PRESSURE: 0.8,
-    ITERATIONS: 16, CURL: 24, RADIUS: 0.0014, FORCE: 5200
+    ITERATIONS: 10, CURL: 24, RADIUS: 0.0014, FORCE: 5200
   };
 
   /* ---------- Shaders ---------- */
@@ -181,6 +181,8 @@
   var ptr = { x: 0, y: 0, dx: 0, dy: 0, moved: false, accent: 0.2 };
   var lastMove = 0, awake = false;
   window.addEventListener("pointermove", function (e) {
+    // no new ink while the page is scrolling (the pointer only drifts then, and it costs frames)
+    if (window.__lenis && window.__lenis.isScrolling) { lastMove = 0; return; }
     var x = e.clientX / window.innerWidth, y = 1 - e.clientY / window.innerHeight;
     if (lastMove) { ptr.dx = x - ptr.x; ptr.dy = y - ptr.y; ptr.moved = true; }
     ptr.x = x; ptr.y = y;

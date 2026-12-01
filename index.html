@@ -34,20 +34,24 @@
         t = h >= 19 || h < 6 ? "night" : "day";
       }
       document.documentElement.setAttribute("data-theme", t);
+      // seen the site in the last day? then the loader skips the drawn word
+      try { if (Date.now() - (+localStorage.getItem("seenAt") || 0) < 864e5) document.documentElement.classList.add("returning"); } catch (e) {}
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&family=Caveat:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=64e75dd2" />
-  <link rel="stylesheet" href="css/features.css?v=8d1e470e" />
+  <link rel="stylesheet" href="css/style.css?v=cad1006e" />
+  <link rel="stylesheet" href="css/features.css?v=f8b677dd" />
+  <link rel="stylesheet" href="css/animations.css?v=95feaef6" />
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
 
   <!-- ================= LOADER ================= -->
   <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__word" viewBox="0 0 600 170"><text x="300" y="125" text-anchor="middle">வணக்கம்</text></svg>
     <div class="loader__core"></div>
     <div class="loader__count"><span id="loaderCount">0</span>%</div>
     <div class="loader__label">Saying hello</div>
@@ -226,12 +230,12 @@
           </p>
 
           <dl class="facts">
-            <div class="fact reveal"><dt class="mono">Based in</dt><dd data-scramble>Tamil Nadu, India</dd></div>
-            <div class="fact reveal"><dt class="mono">From</dt><dd data-scramble>Arakkonam</dd></div>
-            <div class="fact reveal"><dt class="mono">Speaks</dt><dd data-scramble>Tamil · Telugu · English</dd></div>
-            <div class="fact reveal"><dt class="mono">Studied</dt><dd data-scramble>B.E.</dd></div>
-            <div class="fact reveal"><dt class="mono">Currently</dt><dd data-scramble>Software Developer</dd></div>
-            <div class="fact reveal"><dt class="mono">Loves</dt><dd data-scramble>Music &amp; travel</dd></div>
+            <div class="fact reveal"><dt class="mono">Based in</dt><dd>Tamil Nadu, India</dd></div>
+            <div class="fact reveal"><dt class="mono">From</dt><dd>Arakkonam</dd></div>
+            <div class="fact reveal"><dt class="mono">Speaks</dt><dd>Tamil · Telugu · English</dd></div>
+            <div class="fact reveal"><dt class="mono">Studied</dt><dd>B.E.</dd></div>
+            <div class="fact reveal"><dt class="mono">Currently</dt><dd>Software Developer</dd></div>
+            <div class="fact reveal"><dt class="mono">Loves</dt><dd>Music &amp; travel</dd></div>
           </dl>
 
           <div class="signature" role="img" aria-label="Signature: Praveen">
@@ -528,11 +532,12 @@
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <script src="js/scene.js?v=f09d7f9c"></script>
   <script src="js/globe.js?v=04cdf017"></script>
-  <script src="js/theme.js?v=058e143a"></script>
+  <script src="js/theme.js?v=9f6ebaf1"></script>
   <script src="js/world.js?v=3205a4d2"></script>
-  <script src="js/fluid.js?v=08fa2611"></script>
+  <script src="js/fluid.js?v=fd1de9c7"></script>
   <script src="js/depthphoto.js?v=f22fc3d0"></script>
-  <script src="js/moments.js?v=7b39c4df"></script>
-  <script src="js/main.js?v=d0575ca4"></script>
+  <script src="js/moments.js?v=2749ae4e"></script>
+  <script src="js/main.js?v=3803c84e"></script>
+  <script src="js/animations.js?v=eb66470a"></script>
 </body>
 </html>

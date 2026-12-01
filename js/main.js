@@ -248,7 +248,7 @@
   var loaderTl = gsap.timeline({ paused: true });
   loaderTl
     .to(counter, {
-      v: 100, duration: reduceMotion ? 0.2 : (seenRecently ? 0.35 : 1.6), ease: "power2.inOut",
+      v: 100, duration: reduceMotion ? 0.2 : (seenRecently ? 0.35 : 2.6), ease: "power2.inOut",
       onUpdate: function () { $("#loaderCount").textContent = Math.round(counter.v); }
     })
     .to("#loader", { yPercent: -100, duration: seenRecently ? 0.6 : 0.9, ease: "expo.inOut" })
@@ -261,7 +261,13 @@
     .add(playIntro, "-=0.6");
 
   var started = false;
-  function startLoader() { if (!started) { started = true; loaderTl.play(); } }
+  function startLoader() {
+    if (started) return;
+    started = true;
+    // the drawn "வணக்கம்" (css/animations.css) runs in step with the counter
+    $("#loader").classList.add("is-run");
+    loaderTl.play();
+  }
   if (document.readyState === "complete") startLoader();
   else window.addEventListener("load", startLoader);
   setTimeout(startLoader, 2500); // never block the page for long
@@ -330,12 +336,6 @@
       scrollTrigger: { trigger: ".values", start: "top bottom", end: "top top", scrub: true }
     });
 
-  // velocity skew on value cards
-  var skewSet = gsap.quickTo(".value", "skewX", { duration: 0.5, ease: "power3" });
-  gsap.ticker.add(function () {
-    var s = gsap.utils.clamp(-3, 3, velocity / -600);
-    skewSet(s);
-  });
 
   /* ---------- 3D object choreography ---------- */
   if (Scene) {
@@ -447,7 +447,13 @@
       list.scrollTop = next;
       return true;
     }
+    // only once the visitor has actually moved the mouse over the list: if the page simply
+    // scrolls underneath a resting cursor, the wheel keeps scrolling the page
+    var engaged = false;
+    list.addEventListener("pointermove", function () { engaged = true; });
+    list.addEventListener("pointerleave", function () { engaged = false; });
     list.addEventListener("wheel", function (e) {
+      if (!engaged) return;
       var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       if (scrollBy(dy)) { e.preventDefault(); e.stopPropagation(); }
     }, { passive: false });
@@ -486,13 +492,7 @@
   });
 
   // quote: letters light up while scrolling
-  var quote = $(".quote__text");
-  if (quote) {
-    gsap.fromTo($$(".char", quote), { opacity: 0.12 }, {
-      opacity: 1, stagger: 0.02, ease: "none",
-      scrollTrigger: { trigger: quote, start: "top 80%", end: "bottom 45%", scrub: 1 }
-    });
-  }
+  // the quote comes into focus word by word: see animations.js
 
   /* ---------- About ---------- */
   gsap.to(".statement .w", {
@@ -574,8 +574,8 @@
     var ry = gsap.quickTo(card, "rotationY", { duration: 0.6, ease: "power3" });
     card.addEventListener("mousemove", function (e) {
       var r = card.getBoundingClientRect();
-      ry(((e.clientX - r.left) / r.width - 0.5) * 14);
-      rx(-((e.clientY - r.top) / r.height - 0.5) * 14);
+      ry(((e.clientX - r.left) / r.width - 0.5) * 20);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 20);
     });
     card.addEventListener("mouseleave", function () { rx(0); ry(0); });
   });
@@ -625,6 +625,7 @@
 
   /* ---------- Counters ---------- */
   $$("[data-count]").forEach(function (el) {
+    if (el.closest(".numbers") && !reduceMotion) return; // slot machine in animations.js
     var target = +el.dataset.count;
     var obj = { v: 0 };
     ScrollTrigger.create({
