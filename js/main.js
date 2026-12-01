@@ -202,7 +202,7 @@
         var host = el.closest("[data-cursor]");
         cursor.dataset.locked = "1";
         if (host) { label.textContent = host.dataset.cursor; cursor.classList.add("is-label"); }
-        else if (el.classList.contains("card")) { label.textContent = el.classList.contains("card--music") ? "Play" : "Flip"; cursor.classList.add("is-label"); }
+        else if (el.classList.contains("card") && !el.classList.contains("card--music")) { label.textContent = "Flip"; cursor.classList.add("is-label"); }
         else cursor.classList.add("is-hover");
       });
       el.addEventListener("mouseleave", function () {
@@ -533,40 +533,13 @@
     scrollTrigger: { trigger: ".cards", start: "top 80%", once: true }
   });
 
-  // the Music card opens the playlist panel; the others flip
-  var musicPanel = $("#musicPanel"), musicReturn = null;
-  function openMusic(from) {
-    if (!musicPanel) return;
-    musicReturn = from || document.activeElement;
-    musicPanel.classList.add("is-open");
-    if (window.__lenis) window.__lenis.stop();
-    var closeBtn = musicPanel.querySelector(".music-panel__close");
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
-  }
-  function closeMusic() {
-    if (!musicPanel || !musicPanel.classList.contains("is-open")) return;
-    musicPanel.classList.remove("is-open");
-    if (window.__lenis) window.__lenis.start();
-    if (musicReturn && musicReturn.focus) musicReturn.focus({ preventScroll: true });
-  }
-  if (musicPanel) {
-    document.body.appendChild(musicPanel); // out of <main>, so it can sit above the nav bar
-    musicPanel.addEventListener("click", function (e) {
-      if (e.target === musicPanel || e.target.closest(".music-panel__close")) closeMusic();
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMusic(); });
-    // the song list scrolls on its own (Lenis is paused while the panel is open)
-    musicPanel.setAttribute("data-lenis-prevent", "");
-  }
-
-  $$(".card").forEach(function (card) {
-    var isMusic = card.classList.contains("card--music") && musicPanel;
+  // the Music card holds the playlist on its face, so it neither flips nor tilts
+  $$(".card:not(.card--music)").forEach(function (card) {
     card.addEventListener("click", function () {
-      if (isMusic) openMusic(card);
-      else if (!finePointer) card.classList.toggle("is-flipped");
+      if (!finePointer) card.classList.toggle("is-flipped");
     });
     card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (isMusic) openMusic(card); else card.classList.toggle("is-flipped"); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("is-flipped"); }
     });
     if (!finePointer) return;
     var rx = gsap.quickTo(card, "rotationX", { duration: 0.6, ease: "power3" });
