@@ -199,20 +199,17 @@
         var host = el.closest("[data-cursor]");
         cursor.dataset.locked = "1";
         if (host) { label.textContent = host.dataset.cursor; cursor.classList.add("is-label"); }
+        else if (el.classList.contains("card--music")) cursor.classList.add("is-hover"); // a big label would cover the songs
         else if (el.classList.contains("card")) { label.textContent = "Flip"; cursor.classList.add("is-label"); }
         else cursor.classList.add("is-hover");
       });
       el.addEventListener("mouseleave", function () {
         // leaving a song link but still inside a card: go back to the card's label
         var card = el.closest && el.closest(".card");
-        if (card && card !== el) { label.textContent = "Flip"; cursor.classList.remove("is-hover"); cursor.classList.add("is-label"); return; }
+        if (card && card !== el) { cursor.classList.remove("is-label"); cursor.classList.add("is-hover"); return; }
         delete cursor.dataset.locked;
         cursor.classList.remove("is-hover", "is-label");
       });
-    });
-    // song links on the Music card's back: a "Play" label instead of "Flip"
-    $$(".card--music a").forEach(function (a) {
-      a.addEventListener("mouseenter", function () { label.textContent = "Play"; cursor.classList.add("is-label"); });
     });
 
     var dark = $("#valuesFrame");
