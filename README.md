@@ -24,6 +24,7 @@ Portfolio/
 ├── js/theme.js     ← day / night mode with circular reveal
 ├── js/main.js      ← loader, cursor, text effects, scroll choreography
 ├── tools/update_playlist.py ← refreshes the playlist on the Music card
+├── tools/stamp_assets.py   ← version-stamps CSS/JS links (run before publishing)
 ├── 404.html        ← page shown for broken links
 └── assets/         ← put your photos here (me.jpg, photo-1.jpg …)
 ```
