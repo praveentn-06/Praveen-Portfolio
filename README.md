@@ -66,7 +66,7 @@ Portfolio/
    - `data-year`, `data-note`: shown on the info card
    - `data-home`: marks your home town. Arcs fly from there to every other place.
    - Update the Places / Countries counts (`data-count`) to match.
-8. **Share preview:** the canonical and `og:` tags in the `<head>` point to https://praveentn-06.github.io/. A preview image (`og:image`) can be added once there is a photo.
+8. **Share preview:** the canonical and `og:` tags in the `<head>` point to https://praveentn-06.github.io/Praveen-Portfolio/. A preview image (`og:image`) can be added once there is a photo.
 9. **Colours:** edit the variables at the top of `css/style.css`. `--accent` is the glowing orange.
 
 ## Run locally
