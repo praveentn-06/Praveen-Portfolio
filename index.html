@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praveen — Hello, nice to meet you</title>
+  <meta name="description" content="The personal website of Praveen — my story, the things I love and what I believe in." />
+  <meta name="theme-color" content="#f3ede4" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Link previews (WhatsApp, LinkedIn, X …). -->
+  <link rel="canonical" href="https://praveentn-06.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Praveen — Hello, nice to meet you" />
+  <meta property="og:description" content="My story, the things I love and what I believe in." />
+  <meta property="og:url" content="https://praveentn-06.github.io/" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Without JavaScript, don't leave the loader covering the page -->
+  <noscript><style>.loader { display: none !important; } .photo { clip-path: none !important; } .signature text { fill-opacity: 1 !important; stroke-dashoffset: 0 !important; }</style></noscript>
+  <script>
+    /* Pick day / night before the first paint (saved choice, else visitor's local time) */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "day" && t !== "night") {
+        var h = new Date().getHours();
+        t = h >= 19 || h < 6 ? "night" : "day";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/features.css" />
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- ================= LOADER ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__core"></div>
+    <div class="loader__count"><span id="loaderCount">0</span>%</div>
+    <div class="loader__label">Saying hello</div>
+  </div>
+
+  <!-- ================= FIXED LAYERS ================= -->
+  <div class="sky" aria-hidden="true"></div>
+  <div class="tint" id="tint" aria-hidden="true"></div>
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="orb-fallback" aria-hidden="true"></div>
+  <canvas id="fluid" aria-hidden="true"></canvas>
+  <div class="mist" aria-hidden="true"><span></span><span></span></div>
+  <div class="sunbeams" aria-hidden="true"></div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="torch" id="torch" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <a href="#home" class="brand">
+      <span class="brand__mark">+</span>
+      <span class="brand__text">Praveen<small>Hello, world</small></span>
+    </a>
+
+    <nav class="nav__pill" id="navPill" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#story">Story</a>
+      <a href="#interests">Interests</a>
+      <a href="#travel">Travel</a>
+      <a href="#values">Values</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn torch-btn" id="torchBtn" aria-label="Turn torch on" aria-pressed="false" title="Torch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l-1.2 5H9.2z" /><path d="M9.2 8h5.6l-1.1 13h-3.4z" /><path d="M12 12v3" /></svg>
+      </button>
+      <button class="icon-btn theme-btn" id="themeBtn" aria-label="Switch to night mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <mask id="moonMask">
+              <rect width="24" height="24" fill="#fff" />
+              <circle class="theme-btn__cut" cx="17" cy="7" r="6" fill="#000" />
+            </mask>
+          </defs>
+          <circle class="theme-btn__body" cx="12" cy="12" r="5" mask="url(#moonMask)" />
+          <g class="theme-btn__rays">
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </g>
+        </svg>
+      </button>
+      <a href="#contact" class="btn btn--dark btn--sm magnetic nav__cta">
+        <span>Say hello</span><i class="btn__arrow">↗</i>
+      </a>
+    </div>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <!-- The hero is pinned while the camera moves in to the glowing strands and back out to the sphere.
+         Optional head before it (turns, burns away, becomes the sphere):
+         data-portrait="cartoon" = a stylised cartoon head.
+         Later: a PNG of your head (transparent background) + data-portrait-depth = its depth map.
+         Empty = no head; the page opens straight on the sphere. -->
+    <section class="hero" id="home" data-portrait="" data-portrait-depth="">
+      <div class="hero__left">
+       <div class="hero__slide hero__slide--1">
+        <span class="chip hero-in" id="greeting" data-scramble>Vanakkam · வணக்கம்</span>
+        <h1 class="hero__title">
+          <span class="line"><span class="hero-word">Hi, I'm Praveen.</span></span>
+          <span class="line"><span class="hero-word">A <em>curious</em> mind</span></span>
+          <span class="line"><span class="hero-word">with a big heart.</span></span>
+        </h1>
+        <p class="hero__sub hero-in">
+          Software developer by profession, explorer by nature. This is my little corner of the
+          internet — my story, the things I love and what I believe in.
+        </p>
+        <div class="hero__actions hero-in">
+          <a href="#about" class="btn btn--dark magnetic">
+            <span>Get to know me</span><i class="btn__arrow">↓</i>
+          </a>
+          <a href="#contact" class="btn btn--light magnetic"><span>Say hello</span></a>
+        </div>
+       </div>
+       <!-- these two replace the intro while the hero is pinned -->
+       <div class="hero__slide hero__slide--2" aria-hidden="true">
+        <span class="chip">02 — What's inside</span>
+        <p class="hero__big">Made of a thousand <em>little things</em>.</p>
+        <p class="hero__sub">Music, travel, food, friends and late-night ideas. Every strand is something that shaped me.</p>
+       </div>
+       <div class="hero__slide hero__slide--3" aria-hidden="true">
+        <span class="chip">03 — All connected</span>
+        <p class="hero__big">Every strand <em>tells a story</em>.</p>
+        <p class="hero__sub">Keep scrolling to read them, one by one.</p>
+       </div>
+      </div>
+
+      <!-- HUD annotations around the 3D object -->
+      <div class="hud" aria-hidden="true">
+        <div class="hud__item hud__item--1">
+          <span class="hud__line"></span>
+          <span class="hud__text"><b>Hello there</b> Scroll to see<br />what's inside ↓</span>
+        </div>
+        <div class="hud__item hud__item--2">
+          <span class="hud__line"></span>
+          <span class="hud__text"><b>Made of</b> Curiosity · Music<br />Travel · Kindness</span>
+        </div>
+        <div class="hud__item hud__item--3">
+          <span class="hud__line"></span>
+          <span class="hud__text"><b>Origin</b> Arakkonam<br />Click the core ✦</span>
+        </div>
+      </div>
+
+      <!-- change the sphere's material -->
+      <div class="materials" role="group" aria-label="Sphere material">
+        <span class="mono materials__label">Material</span>
+        <button class="mat is-active" data-mat="silk"><i style="--sw: #f1f0ec"></i>Silk</button>
+        <button class="mat" data-mat="glass"><i style="--sw: linear-gradient(135deg, #f4f9ff, #9fbcd8)"></i>Glass</button>
+        <button class="mat" data-mat="gold"><i style="--sw: linear-gradient(135deg, #fff1b8, #d4a640 55%, #8a6414)"></i>Gold</button>
+        <button class="mat" data-mat="clay"><i style="--sw: #d9a688"></i>Clay</button>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__meta hero-in">
+          <!-- live weather + sky of your home town (data-city is the name shown) -->
+          <button class="weather" id="weather" data-city="Arakkonam" title="Live weather · click to preview other weather">
+            <span class="weather__icon" id="weatherIcon">☀</span>
+            <span class="weather__text" id="weatherText">Checking the sky…</span>
+            <span class="weather__mode mono" id="weatherMode">Live</span>
+          </button>
+          <span class="mono" id="clock">--:--</span>
+        </div>
+        <a href="#about" class="scroll-cue hero-in" aria-label="Scroll to about">
+          <span class="mono">Scroll to explore</span>
+          <span class="scroll-cue__bar"><span></span></span>
+        </a>
+        <div class="status hero-in">
+          <span class="status__dot"></span><span class="mono">Open to say hi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media">
+          <div class="photo" id="photo">
+            <div class="photo__inner" id="photoInner">
+              <!-- Replace with your photo:  <img src="assets/me.jpg" alt="Praveen" />  -->
+              <div class="photo__placeholder">
+                <span class="photo__initials">P</span>
+              </div>
+            </div>
+          </div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+              <text><textPath href="#circle">HELLO • NICE TO MEET YOU • HELLO • NICE TO MEET YOU •</textPath></text>
+            </svg>
+            <span class="badge__wave">✦</span>
+          </div>
+        </div>
+
+        <div class="about__content">
+          <div class="section__label"><span class="chip" data-scramble>01 — About me</span></div>
+          <p class="statement" id="statement">
+            I'm Praveen, from Arakkonam, a small town near Chennai. I grew up speaking Tamil, Telugu
+            and English, so I've always loved meeting people and hearing their stories. I'm curious
+            about almost everything: how things work, new places, good food and music. Right now I'm
+            learning, building and enjoying the journey one day at a time.
+          </p>
+
+          <dl class="facts">
+            <div class="fact reveal"><dt class="mono">Based in</dt><dd data-scramble>Tamil Nadu, India</dd></div>
+            <div class="fact reveal"><dt class="mono">From</dt><dd data-scramble>Arakkonam</dd></div>
+            <div class="fact reveal"><dt class="mono">Speaks</dt><dd data-scramble>Tamil · Telugu · English</dd></div>
+            <div class="fact reveal"><dt class="mono">Studied</dt><dd data-scramble>B.E.</dd></div>
+            <div class="fact reveal"><dt class="mono">Currently</dt><dd data-scramble>Software Developer</dd></div>
+            <div class="fact reveal"><dt class="mono">Loves</dt><dd data-scramble>Music &amp; travel</dd></div>
+          </dl>
+
+          <div class="signature" role="img" aria-label="Signature: Praveen">
+            <span class="mono">With love,</span>
+            <svg viewBox="0 0 620 170" aria-hidden="true"><text x="8" y="118">Praveen</text></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STORY ================= -->
+    <section class="section story" id="story">
+      <div class="container">
+        <div class="section__label"><span class="chip" data-scramble>02 — My story</span></div>
+        <h2 class="title split-chars">The road <em>so far</em></h2>
+
+        <div class="story__grid">
+          <div class="story__sticky" aria-hidden="true">
+            <div class="story__year"><span id="storyYear">2001</span></div>
+            <div class="story__progress"><span id="storyProgress"></span></div>
+          </div>
+
+          <ol class="milestones">
+            <li class="milestone" data-year="2001">
+              <span class="milestone__year mono">2001</span>
+              <h3>Where it all <em>began</em></h3>
+              <p>Born and raised in Arakkonam, surrounded by family, friends and festivals. A small town where everyone knows everyone, and every street has a story. Growing up with Tamil and Telugu at home taught me early that there is always more than one way to see the world. The little things from those days still shape who I am.</p>
+            </li>
+            <li class="milestone" data-year="2018">
+              <span class="milestone__year mono">2018 – 2019</span>
+              <h3>School <em>days</em></h3>
+              <p>The years that made me curious about everything around me. I was always the one asking &ldquo;how does this work?&rdquo;, about gadgets, about ideas, about people. Friends, teachers and endless exams pushed me to figure out what I really wanted. By the end of school, I knew I wanted to build things.</p>
+            </li>
+            <li class="milestone" data-year="2019">
+              <span class="milestone__year mono">2019 – 2024</span>
+              <h3>College <em>chapter</em></h3>
+              <p>New friends, new ideas and finding out what I really enjoy. My B.E. years opened a whole new world: late-night projects, group studies that turned into long talks, and the first time my code actually worked. Some of my closest friends today came from these years. This is where curiosity turned into a direction.</p>
+            </li>
+            <li class="milestone" data-year="2023">
+              <span class="milestone__year mono">2023 – Present</span>
+              <h3>A new <em>step</em></h3>
+              <p>Started working as a software developer and learning to stand on my own. Balancing the last year of college with a real job was not easy, but it taught me more than any classroom. Every day brings a new problem to solve and something new to learn. Still growing, one project at a time.</p>
+            </li>
+            <li class="milestone" data-year="2025">
+              <span class="milestone__year mono">2025</span>
+              <h3>Something of my <em>own</em></h3>
+              <p>Started my own business. 😊 A small step with a big dream behind it. Running something of my own taught me patience, responsibility and how much the people around you matter. Every win, big or small, still feels special.</p>
+            </li>
+            <li class="milestone" data-year="2026">
+              <span class="milestone__year mono">2026</span>
+              <h3>Today &amp; <em>tomorrow</em></h3>
+              <p>Still curious, still learning, chasing the next adventure. More places to see, more people to meet and more ideas to turn into something real. If you are reading this, thank you for being a part of the journey. Let&rsquo;s see where the road goes next.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERESTS ================= -->
+    <section class="section interests" id="interests">
+      <div class="container">
+        <div class="section__label"><span class="chip" data-scramble>03 — Things I love</span></div>
+        <h2 class="title split-chars">When I'm <em>not</em> at my desk</h2>
+        <p class="hint mono">Hover / tap a card to flip it ↻ · watch the core become a heart</p>
+
+        <div class="cards">
+          <div class="card" tabindex="0">
+            <div class="card__inner">
+              <div class="card__face card__front">
+                <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+                <div><h3>Music</h3><p class="card__tag">Songs on repeat</p></div><span class="mono">01</span>
+              </div>
+              <div class="card__face card__back"><p>Songs on repeat while I work, travel and relax.</p></div>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="card__inner">
+              <div class="card__face card__front">
+                <svg viewBox="0 0 24 24"><path d="M2 16l20-8-9 13-2-6z" /><path d="M11 15l11-7" /></svg>
+                <div><h3>Travel</h3><p class="card__tag">New places, new people</p></div><span class="mono">02</span>
+              </div>
+              <div class="card__face card__back"><p>New places, new food and new people. Every trip teaches me something.</p></div>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="card__inner">
+              <div class="card__face card__front">
+                <svg viewBox="0 0 24 24"><path d="M6 13h12v6a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM4 13h16M9 9c0-2 2-2 2-4M13 9c0-2 2-2 2-4" /></svg>
+                <div><h3>Food &amp; tea</h3><p class="card__tag">Biryani and chai</p></div><span class="mono">03</span>
+              </div>
+              <div class="card__face card__back"><p>Always looking for the next great biryani, and a good cup of tea.</p></div>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="card__inner">
+              <div class="card__face card__front">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 9h18M7 5l2 4M12 5l2 4M17 5l2 4" /></svg>
+                <div><h3>Movies</h3><p class="card__tag">Tamil &amp; Telugu films</p></div><span class="mono">04</span>
+              </div>
+              <div class="card__face card__back"><p>A good Tamil or Telugu film on the weekend.</p></div>
+            </div>
+          </div>
+          <div class="card" tabindex="0">
+            <div class="card__inner">
+              <div class="card__face card__front">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5" /></svg>
+                <div><h3>Friends &amp; family</h3><p class="card__tag">My people</p></div><span class="mono">05</span>
+              </div>
+              <div class="card__face card__back"><p>The people who make every day better.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track" id="marquee">
+          <span>Music</span><i>✳</i><span><em>Travel</em></span><i>✳</i><span>Food</span><i>✳</i>
+          <span><em>Tea</em></span><i>✳</i><span>Movies</span><i>✳</i><span><em>Friends &amp; family</em></span><i>✳</i>
+          <span>Music</span><i>✳</i><span><em>Travel</em></span><i>✳</i><span>Food</span><i>✳</i>
+          <span><em>Tea</em></span><i>✳</i><span>Movies</span><i>✳</i><span><em>Friends &amp; family</em></span><i>✳</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FUN FACTS ================= -->
+    <section class="section facts-big">
+      <div class="container">
+        <div class="section__label"><span class="chip" data-scramble>04 — In numbers</span></div>
+        <div class="numbers">
+          <div class="number reveal"><div class="number__val"><span data-count="15">0</span></div><div class="mono">Cities explored</div></div>
+          <div class="number reveal"><div class="number__val"><span>∞</span></div><div class="mono">Movies watched</div></div>
+          <div class="number reveal"><div class="number__val"><span data-count="1000">0</span>+</div><div class="mono">Cups of tea</div></div>
+          <div class="number reveal"><div class="number__val"><span data-count="3">0</span></div><div class="mono">Languages spoken</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRAVEL GLOBE ================= -->
+    <section class="section travel" id="travel">
+      <div class="container">
+        <div class="section__label"><span class="chip" data-scramble>05 — Places I've been</span></div>
+        <h2 class="title split-chars">My little <em>world</em></h2>
+
+        <div class="travel__grid">
+          <div class="globe" id="globe" data-cursor="Drag">
+            <canvas id="globeCanvas" role="img" aria-label="Interactive globe of places I've visited"></canvas>
+            <span class="globe__hint mono">Drag to spin · tap a pin</span>
+            <div class="globe__card" id="globeCard" aria-live="polite">
+              <!-- Optional: add a photo per place later -->
+              <div class="globe__photo"></div>
+              <div>
+                <h3 id="globeCardName">Arakkonam</h3>
+                <p class="mono" id="globeCardMeta">Home</p>
+                <p id="globeCardNote">Where my story begins.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="travel__side">
+            <p class="travel__lead">
+              Every place has left a little mark on me — a taste, a song, a friend.
+              Here are some of the places that shaped who I am.
+            </p>
+            <!-- Add a place: name, latitude, longitude, year and a short note.
+                 data-home marks the home town; arcs fly from there to every other place. -->
+            <ul class="places">
+              <li><button class="place" data-home data-lat="13.08" data-lon="79.67" data-note="Where my story begins.">Arakkonam</button></li>
+            </ul>
+            <div class="travel__count">
+              <div><span class="number__val" data-count="15">0</span><span class="mono">Cities explored</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALUES (dark, horizontal) ================= -->
+    <section class="values" id="values">
+      <div class="values__frame" id="valuesFrame">
+        <div class="values__head container">
+          <span class="chip chip--light" data-scramble>06 — What I believe in</span>
+          <h2 class="title title--light split-chars">Little rules I <em>live by</em></h2>
+        </div>
+        <div class="values__viewport">
+          <div class="values__track" id="valuesTrack">
+            <article class="value"><span class="mono">01</span><h3>Stay <em>curious</em></h3><p>There's always something new to learn.</p></article>
+            <article class="value"><span class="mono">02</span><h3>Be <em>kind</em></h3><p>Kindness costs nothing and changes everything.</p></article>
+            <article class="value"><span class="mono">03</span><h3>Family <em>first</em></h3><p>Everything I do is rooted in the people who believed in me.</p></article>
+            <article class="value"><span class="mono">04</span><h3>Keep it <em>simple</em></h3><p>The simple path is usually the right one.</p></article>
+            <article class="value"><span class="mono">05</span><h3>Never <em>stop</em></h3><p>Small steps every day add up.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUOTE ================= -->
+    <section class="section quote">
+      <div class="container">
+        <blockquote class="quote__text split-chars">“Stay curious, stay kind, and keep building the life you <em>dream of</em>.”</blockquote>
+        <p class="mono quote__by">— Praveen</p>
+      </div>
+    </section>
+
+    <!-- ================= MOMENTS ================= -->
+    <section class="section moments" id="moments">
+      <div class="container">
+        <div class="section__label"><span class="chip" data-scramble>07 — Moments</span></div>
+        <h2 class="title split-chars">Snapshots of <em>my life</em></h2>
+      </div>
+      <div class="carousel" id="carousel" data-cursor="Drag">
+        <canvas id="carouselCanvas" aria-label="Photo carousel — drag to spin, tap a photo to open it"></canvas>
+        <span class="carousel__hint mono">Drag · scroll · tap a photo</span>
+      </div>
+      <!-- 12 photo slots. Put a photo inside each .shot__img: <img src="assets/photo-1.jpg" alt="..." />
+           Add or remove <figure class="shot"> blocks freely; the 3D carousel uses whatever is here. -->
+      <div class="gallery">
+        <figure class="shot" data-speed="0.6"><div class="shot__img g1"></div><figcaption class="mono">Travel</figcaption></figure>
+        <figure class="shot" data-speed="-0.4"><div class="shot__img g2"></div><figcaption class="mono">Family</figcaption></figure>
+        <figure class="shot" data-speed="0.9"><div class="shot__img g3"></div><figcaption class="mono">Friends</figcaption></figure>
+        <figure class="shot" data-speed="-0.2"><div class="shot__img g4"></div><figcaption class="mono">Festivals</figcaption></figure>
+        <figure class="shot" data-speed="0.5"><div class="shot__img g5"></div><figcaption class="mono">College</figcaption></figure>
+        <figure class="shot" data-speed="-0.6"><div class="shot__img g6"></div><figcaption class="mono">Arakkonam</figcaption></figure>
+        <figure class="shot" data-speed="0.3"><div class="shot__img g7"></div><figcaption class="mono">Food</figcaption></figure>
+        <figure class="shot" data-speed="-0.3"><div class="shot__img g8"></div><figcaption class="mono">Movie nights</figcaption></figure>
+        <figure class="shot" data-speed="0.7"><div class="shot__img g9"></div><figcaption class="mono">Sunsets</figcaption></figure>
+        <figure class="shot" data-speed="-0.5"><div class="shot__img g10"></div><figcaption class="mono">Work</figcaption></figure>
+        <figure class="shot" data-speed="0.4"><div class="shot__img g11"></div><figcaption class="mono">My business</figcaption></figure>
+        <figure class="shot" data-speed="-0.1"><div class="shot__img g12"></div><figcaption class="mono">Celebrations</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
+      <div class="container contact__inner">
+        <span class="chip" data-scramble>08 — Say hello</span>
+        <h2 class="contact__title">
+          <span class="line"><span class="contact-word">Let's be</span></span>
+          <span class="line"><span class="contact-word"><em>friends.</em></span></span>
+        </h2>
+        <a href="mailto:Praveentn06@gmail.com" class="contact__mail magnetic" data-cursor="Write">
+          Praveentn06@gmail.com <i class="btn__arrow">↗</i>
+        </a>
+        <div class="socials">
+          <a href="https://www.instagram.com/itz_me_praveen_offical/" target="_blank" rel="noopener" class="btn btn--light btn--sm">Instagram</a>
+        </div>
+        <div class="signature signature--center" role="img" aria-label="Signature: Praveen">
+          <svg viewBox="0 0 620 170" aria-hidden="true"><text x="310" y="118" text-anchor="middle">Praveen</text></svg>
+        </div>
+      </div>
+
+      <footer class="footer container">
+        <span class="mono">© <span id="year"></span> Praveen</span>
+        <span class="mono">Made with love, Three.js &amp; GSAP</span>
+        <a href="#home" class="mono">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Libraries (pinned versions) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/fluid.js"></script>
+  <script src="js/depthphoto.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
